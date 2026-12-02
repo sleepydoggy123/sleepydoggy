@@ -1,0 +1,171 @@
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --ink: #292a24;
+  --muted: #77786e;
+  --line: #deddd3;
+  --accent: #855b83;
+  --serif: Georgia, "Noto Serif SC", serif;
+  --sans: "DM Sans", "Noto Sans SC", Arial, sans-serif;
+  --mono: "DM Mono", Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  cursor: url("../images/181050-cursor.png") 1 1, auto;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+a, button { cursor: url("../images/181050-cursor.png") 1 1, pointer; }
+
+.archive-page { min-height: 100vh; }
+.portfolia-index-page,
+.zine-index-page {
+  position: relative;
+  isolation: isolate;
+  background: #fff;
+}
+.portfolia-index-page::before,
+.zine-index-page::before {
+  position: fixed;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 100vh;
+  height: 100vw;
+  background: url("../images/portfolia-background.jpg") center / 100vh 100vw repeat;
+  content: "";
+  pointer-events: none;
+  filter: saturate(.65);
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+.archive-main { width: min(1120px, 86%); margin: 0 auto; padding: 42px 0 100px; }
+.archive-home-mark {
+  display: block;
+  width: clamp(120px, 18vw, 190px);
+  margin: 0 auto 24px;
+}
+.archive-home-mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.archive-main[data-archive-page="portfolia-index"] .archive-list,
+.archive-main[data-archive-page="zine-index"] .archive-list { margin-top: 0; }
+.archive-main h1 {
+  margin: 0;
+  font: 400 clamp(44px, 6vw, 68px)/1.1 var(--serif);
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+}
+.archive-list { margin-top: 42px; }
+.archive-group { margin: 0 0 62px; }
+.archive-group-heading {
+  padding: 0 0 15px;
+  border-bottom: 1px solid var(--line);
+}
+.archive-group-heading h2 { margin: 0; font: 400 22px/1.4 var(--serif); }
+.archive-main[data-archive-page="portfolia-index"] .archive-group,
+.archive-main[data-archive-page="zine-index"] .archive-group { margin-bottom: 42px; }
+.archive-main[data-archive-page="portfolia-index"] .archive-group-heading,
+.archive-main[data-archive-page="zine-index"] .archive-group-heading { padding-bottom: 8px; }
+.archive-main[data-archive-page="portfolia-index"] .archive-group-heading h2,
+.archive-main[data-archive-page="zine-index"] .archive-group-heading h2 { font-size: 18px; }
+.archive-main[data-archive-page="portfolia-index"] .archive-grid,
+.archive-main[data-archive-page="zine-index"] .archive-grid {
+  grid-template-columns: minmax(0, 320px);
+  gap: 0;
+  padding-top: 12px;
+}
+.archive-grid {
+  padding-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 20px;
+}
+.archive-card { min-width: 0; }
+.archive-image {
+  display: block;
+  overflow: hidden;
+  background: #fff;
+}
+.archive-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .45s ease, opacity .25s ease;
+}
+.archive-image:hover img { transform: scale(1.025); opacity: .9; }
+.archive-card .image-error { color: #9c3d32; font: 11px/1.6 var(--sans); }
+.archive-main[data-archive-page="folder"] { width: min(1000px, 90%); }
+.archive-main[data-archive-page="folder"] .archive-list { margin-top: 30px; }
+.archive-main[data-archive-page="folder"] .archive-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 42px;
+  padding-top: 0;
+}
+.archive-main[data-archive-page="folder"] .archive-card {
+  width: min(100%, 900px);
+}
+.archive-main[data-archive-page="drawings"] {
+  width: min(1000px, 90%);
+  padding-top: 28px;
+}
+.archive-main[data-archive-page="drawings"] .archive-list { margin-top: 0; }
+.archive-main[data-archive-page="drawings"] .archive-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 34px 18px;
+  padding-top: 0;
+}
+.archive-main[data-archive-page="drawings"] .archive-card {
+  width: var(--drawing-size);
+  max-width: 100%;
+}
+.archive-main[data-archive-page="drawings"] .archive-image {
+  width: 100%;
+  height: auto;
+  box-shadow: none;
+}
+.archive-main[data-archive-page="drawings"] .archive-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.archive-main[data-archive-page="drawings"] .archive-card:nth-child(1) { --drawing-size: clamp(150px, 18vw, 220px); justify-self: start; margin-top: 12px; }
+.archive-main[data-archive-page="drawings"] .archive-card:nth-child(2) { --drawing-size: clamp(230px, 25vw, 300px); justify-self: center; margin-top: 56px; }
+.archive-main[data-archive-page="drawings"] .archive-card:nth-child(3) { --drawing-size: clamp(145px, 15vw, 180px); justify-self: end; margin-top: 4px; }
+.archive-main[data-archive-page="drawings"] .archive-card:nth-child(4) { --drawing-size: clamp(180px, 20vw, 240px); justify-self: center; margin-top: 28px; }
+.archive-main[data-archive-page="drawings"] .archive-card:nth-child(5) { --drawing-size: clamp(260px, 28vw, 330px); justify-self: end; margin-top: 0; }
+.archive-main[data-archive-page="drawings"] .archive-card:nth-child(6) { --drawing-size: clamp(180px, 20vw, 235px); justify-self: start; margin-top: 42px; }
+.archive-main[data-archive-page="drawings"] .archive-card:nth-child(7) { --drawing-size: clamp(140px, 16vw, 190px); justify-self: end; margin-top: 8px; }
+.archive-main[data-archive-page="drawings"] .archive-card:nth-child(8) { --drawing-size: clamp(220px, 24vw, 280px); justify-self: start; margin-top: 52px; }
+.archive-main[data-archive-page="drawings"] .archive-card:nth-child(9) { --drawing-size: clamp(185px, 21vw, 250px); justify-self: center; margin-top: 16px; }
+.archive-main[data-archive-page="drawings"] .archive-card:nth-child(10) { --drawing-size: clamp(260px, 28vw, 330px); justify-self: center; margin-top: 0; }
+.archive-main[data-archive-page="drawings"] .archive-card:nth-child(11) { --drawing-size: clamp(145px, 16vw, 190px); justify-self: end; margin-top: 36px; }
+.archive-main[data-archive-page="drawings"] .archive-card:nth-child(12) { --drawing-size: clamp(210px, 24vw, 280px); justify-self: start; margin-top: 4px; }
+.archive-main[data-archive-page="drawings"] .archive-card:nth-child(13) { --drawing-size: clamp(160px, 18vw, 220px); justify-self: end; margin-top: 44px; }
+
+@media (max-width: 760px) {
+  .archive-main { width: 88%; padding: 58px 0 75px; }
+  .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 23px 14px; }
+  .archive-group { margin-bottom: 48px; }
+  .archive-main[data-archive-page="drawings"] .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+}
+@media (max-width: 460px) {
+  .archive-main h1 { font-size: 47px; }
+  .archive-grid { gap: 19px 11px; }
+  .archive-group-heading h2 { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

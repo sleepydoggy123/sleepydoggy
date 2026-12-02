@@ -1,99 +1,25 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f3ed">
-    <meta name="description" content="sleepydoggy — a personal archive of images, drawings, objects, and little books.">
-    <title>sleepydoggy — a little archive</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <meta name="theme-color" content="#ffffff">
+    <title></title>
+    <link rel="stylesheet" href="assets/css/home.css">
   </head>
-  <body>
-    <header class="site-header">
-      <a class="wordmark" href="#top" aria-label="sleepydoggy 首页">
-        <span class="wordmark-icon" aria-hidden="true">s<span>·</span>d</span>
-        <span>sleepydoggy</span>
-      </a>
-      <nav class="main-nav" aria-label="主导航">
-        <a href="#work">作品 / WORK</a>
-        <a href="#about">关于 / ABOUT</a>
+  <body class="home-page">
+    <a class="home-mark" href="index.html" aria-label="Home">
+      <img src="assets/images/3333.png" alt="">
+    </a>
+    <a class="home-badge" href="cv/cv.html" aria-label="CV">
+      <img src="assets/images/bdar.png" alt="">
+    </a>
+    <main class="home-main">
+      <nav class="home-nav" aria-label="Archive">
+        <a href="drawings/project_drawings.html">Drawings</a>
+        <a href="portfolia/portfolia.html">Portfolia</a>
+        <a href="zine/zine.html">Zine</a>
       </nav>
-      <a class="header-note" href="#work"><span class="status-dot"></span> 一个慢慢更新的档案</a>
-    </header>
-
-    <main id="top">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span>INDEPENDENT CREATIVE ARCHIVE</span><span>2024 — 2026</span></p>
-          <h1 id="hero-title">A little<br>world of <em>my own.</em></h1>
-          <p class="hero-description">收集一些做过的东西、看过的风景，和那些暂时还说不清楚的感受。<br><span>An ongoing collection of things made, noticed, and remembered.</span></p>
-          <a class="round-link" href="#work"><span>往下看看 / EXPLORE</span><span class="arrow" aria-hidden="true">↓</span></a>
-          <div class="hero-index"><span>01</span><span>—</span><span>THE PERSONAL ARCHIVE</span></div>
-        </div>
-        <div class="hero-art" aria-label="作品预览">
-          <div class="hero-image-frame">
-            <img src="portfolia/a/a.jpg" alt="白色手工纤维雕塑，人物坐在椅子上" fetchpriority="high">
-            <span class="image-stamp">A STUDY IN<br>SOFTNESS</span>
-          </div>
-          <span class="hero-caption">OBJECT STUDY · 2026</span>
-          <span class="hero-sparkle" aria-hidden="true">✳</span>
-        </div>
-        <div class="hero-side-note" aria-hidden="true">KEEPING<br>WHAT<br>MATTERS</div>
-      </section>
-
-      <section class="work-section" id="work">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow"><span>SELECTED &amp; COLLECTED</span><span>02 / THE ARCHIVE</span></p>
-            <h2>Some things<br><em>I've made.</em></h2>
-          </div>
-          <p class="section-intro">从纸上的小小涂画，到空间里的物件，再到可以翻阅的小册子。<br>Everything has a place here, in its own time.</p>
-        </div>
-
-        <div class="filter-row">
-          <div class="filter-list" role="group" aria-label="按作品类别筛选">
-            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">全部 <span>ALL</span></button>
-            <button class="filter-button" type="button" data-filter="portfolio" aria-pressed="false">作品 <span>PORTFOLIO</span></button>
-            <button class="filter-button" type="button" data-filter="drawings" aria-pressed="false">绘画 <span>DRAWINGS</span></button>
-            <button class="filter-button" type="button" data-filter="zine" aria-pressed="false">小册子 <span>ZINES</span></button>
-          </div>
-          <p class="work-count"><span id="visible-count">0</span> PIECES</p>
-        </div>
-
-        <div class="gallery" id="gallery" aria-live="polite"></div>
-        <p class="gallery-end"><span>✳</span> 你已经看到这里了，谢谢你。<br><small>THAT'S EVERYTHING FOR NOW. THANK YOU FOR BEING HERE.</small></p>
-      </section>
-
-      <section class="about-section" id="about">
-        <div class="about-mark" aria-hidden="true">s<span>·</span>d</div>
-        <div class="about-copy">
-          <p class="eyebrow">A NOTE FROM THE ARCHIVE</p>
-          <h2>做一点，留一点。<br><em>Make a little. Keep a little.</em></h2>
-          <p>这里放着一些个人作品与日常片段。它们不一定完整，也不急着被定义；只是在某个时刻，被认真地做出来、记下来。</p>
-          <p class="about-translation">A growing archive of personal work and everyday fragments — made with care, kept as they are.</p>
-        </div>
-        <span class="about-number">END<br>OF PAGE</span>
-      </section>
     </main>
-
-    <footer class="site-footer">
-      <a class="wordmark" href="#top"><span class="wordmark-icon" aria-hidden="true">s<span>·</span>d</span><span>sleepydoggy</span></a>
-      <span>MADE SLOWLY, KEPT FOREVER-ish <span class="footer-heart">♡</span></span>
-      <a href="#top">回到顶部 ↑</a>
-    </footer>
-
-    <dialog class="lightbox" id="lightbox" aria-label="作品预览">
-      <button class="lightbox-close" type="button" aria-label="关闭预览">×</button>
-      <button class="lightbox-step lightbox-prev" type="button" aria-label="上一张">←</button>
-      <figure class="lightbox-figure">
-        <img class="lightbox-image" alt="">
-        <figcaption class="lightbox-caption"></figcaption>
-      </figure>
-      <button class="lightbox-step lightbox-next" type="button" aria-label="下一张">→</button>
-    </dialog>
   </body>
 </html>
